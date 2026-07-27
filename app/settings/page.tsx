@@ -84,6 +84,21 @@ export default function SettingsPage() {
               </div>
             </div>
 
+            <div className="bg-white rounded-xl shadow-sm p-6">
+              <h3 className="font-semibold text-gray-800 mb-1">Service Pricing</h3>
+              <p className="text-xs text-gray-400 mb-4">Update starting prices shown on the public website's "Book Service" page — change these anytime as material/copper rates change.</p>
+              <div className="space-y-4">
+                {field("AC & DC Motor Rewinding", "price_motor_rewinding")}
+                {field("Transformer Repair", "price_transformer_repair")}
+                {field("House Wiring", "price_house_wiring")}
+                {field("Fan Rewinding", "price_fan_rewinding")}
+                {field("Pump Installation & Repair", "price_pump_repair")}
+                {field("ABC & Starter Repair", "price_abc_starter")}
+                {field("MCL Industrial Work", "price_mcl_work")}
+                {field("General Electrical Repair", "price_general_repair")}
+              </div>
+            </div>
+
             <button onClick={handleSave} disabled={saving}
               className="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-2.5 rounded-lg font-medium text-sm disabled:opacity-60">
               {saving ? "Saving..." : saved ? "✓ Saved!" : "Save Settings"}
