@@ -39,6 +39,8 @@ export default function OrdersPage() {
     try {
       const r = await getOrder(orderId);
       setSelected(r.data);
+      const notesWithText = (r.data.history || []).filter((h: any) => h.note);
+      setDeliveryNote(notesWithText.length ? notesWithText[notesWithText.length - 1].note : "");
     } catch {
       alert("Failed to load order details");
       setSelected(null);
@@ -233,9 +235,17 @@ export default function OrdersPage() {
                   <h4 className="font-semibold text-gray-800 text-sm mb-2">Update Status</h4>
                   <div className="mb-3">
                     <label className="block text-xs text-gray-500 mb-1">Delivery note (delivery person name, courier & tracking ID, etc.)</label>
-                    <input value={deliveryNote} onChange={(e) => setDeliveryNote(e.target.value)}
-                      placeholder="e.g. Ramesh - bike delivery, or DTDC tracking DTC123456"
-                      className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-500" />
+                    <div className="flex gap-2">
+                      <input value={deliveryNote} onChange={(e) => setDeliveryNote(e.target.value)}
+                        placeholder="e.g. Ramesh - bike delivery, or DTDC tracking DTC123456"
+                        className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-500" />
+                      <button type="button" disabled={updating || !deliveryNote}
+                        onClick={() => handleStatusUpdate(selected.id, selected.order_status)}
+                        className="bg-gray-900 text-white px-4 rounded-lg text-sm font-medium disabled:opacity-40">
+                        Save Note
+                      </button>
+                    </div>
+                    <p className="text-xs text-gray-400 mt-1">Tip: "Save Note" keeps the current status. To change status too, just tap a status button below — it saves the note automatically.</p>
                   </div>
                   <div className="grid grid-cols-3 gap-2">
                     {STATUSES.map((s) => (
