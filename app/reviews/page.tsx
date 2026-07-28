@@ -58,7 +58,7 @@ export default function ReviewsPage() {
                 {reviews.map((r) => (
                   <tr key={r.id} className="hover:bg-gray-50">
                     <td className="px-4 py-3 font-medium">{r.user_name || "—"}</td>
-                    <td className="px-4 py-3 text-gray-600 text-xs">{r.product_name}</td>
+                    <td className="px-4 py-3 text-gray-600 text-xs">{r.product_name || <span className="italic text-gray-400">General / Shop Review</span>}</td>
                     <td className="px-4 py-3">
                       <span className="text-yellow-500">{"★".repeat(r.rating)}</span>
                       <span className="text-gray-300">{"★".repeat(5 - r.rating)}</span>
