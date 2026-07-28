@@ -20,6 +20,7 @@ export default function OrdersPage() {
   const [selected, setSelected] = useState<any>(null);
   const [detailLoading, setDetailLoading] = useState(false);
   const [updating, setUpdating] = useState(false);
+  const [deliveryNote, setDeliveryNote] = useState("");
 
   const load = () => {
     setLoading(true);
@@ -34,6 +35,7 @@ export default function OrdersPage() {
   const openDetails = async (orderId: string) => {
     setDetailLoading(true);
     setSelected({ id: orderId });
+    setDeliveryNote("");
     try {
       const r = await getOrder(orderId);
       setSelected(r.data);
@@ -48,7 +50,8 @@ export default function OrdersPage() {
   const handleStatusUpdate = async (orderId: string, status: string) => {
     setUpdating(true);
     try {
-      await updateOrderStatus(orderId, status);
+      await updateOrderStatus(orderId, status, deliveryNote || undefined);
+      setDeliveryNote("");
       load();
       openDetails(orderId);
     } catch { alert("Update failed"); }
@@ -228,6 +231,12 @@ export default function OrdersPage() {
                   )}
 
                   <h4 className="font-semibold text-gray-800 text-sm mb-2">Update Status</h4>
+                  <div className="mb-3">
+                    <label className="block text-xs text-gray-500 mb-1">Delivery note (delivery person name, courier & tracking ID, etc.)</label>
+                    <input value={deliveryNote} onChange={(e) => setDeliveryNote(e.target.value)}
+                      placeholder="e.g. Ramesh - bike delivery, or DTDC tracking DTC123456"
+                      className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-500" />
+                  </div>
                   <div className="grid grid-cols-3 gap-2">
                     {STATUSES.map((s) => (
                       <button key={s} onClick={() => handleStatusUpdate(selected.id, s)} disabled={updating}
